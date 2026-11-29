@@ -1,0 +1,5 @@
+La fenêtre de chacune : Depuis la dernière sauvegarde, la fenêtre de perte est de 0 seconde dans ce scénario, car le secours se déclenche dès l'appel 150. Depuis la dernière modification, la fenêtre est de 59 secondes : il faut attendre 60 appels après Touch(), et le premier secours arrive à l'appel 209.
+
+Ce que perd l'artiste qui part déjeuner : L'artiste part après l'appel 170, alors que le secours de la sémantique depuis la modification n'a pas encore eu lieu. En cas de panne à ce moment-là, il risque de perdre les modifications effectuées entre les appels 150 et 170, soit environ 21 secondes de travail. La fenêtre de risque totale reste ouverte jusqu'à l'appel 209.
+
+La sémantique que je garde : Je garde la sémantique qui compte le temps depuis la dernière sauvegarde. Elle protège mieux le travail de l'artiste dans ce scénario, car elle déclenche le secours dès l'appel 150. La sémantique depuis la modification remet le compteur à zéro et peut retarder dangereusement la sauvegarde.
