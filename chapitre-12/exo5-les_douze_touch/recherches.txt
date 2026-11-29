@@ -1,0 +1,63 @@
+commit : 9c3fad3
+
+Les appels :
+Commande :
+grep -nE '\b(AddItem|MoveSelected|MirrorSelected|RemoveSelected|RaiseActive|Pack|BeginStroke|AppendStrokePoint|UndoStroke|ClearStrokes)[[:space:]]*\(' Applications/NkRef/src/NkRef/main.cpp
+
+Résultat :
+624:            board.AddItem(world, w, h, NkString(path));
+666:            board.AddItem(world, clip.width, clip.height, NkString());
+693:            board.MoveSelected({dx / view.zoom, dy / view.zoom});
+698:            board.RemoveSelected(removed);
+731:            const int32 other = board.RaiseActive(up);
+1100:                                   board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);
+1195:                                           board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom);
+1243:                                   board.MirrorSelected(true);
+1246:                                   board.MirrorSelected(false);
+1271:                                   board.Pack(16.0f);
+1332:                   board.Pack(16.0f);
+1396:                                   board.Pack(16.0f);
+1430:                                   board.UndoStroke();
+1434:                                   board.ClearStrokes();
+1580:                                   board.Pack(16.0f);
+
+Ce que le fichier garde :
+Commande :
+grep -n 'NkRefSerialize(' Applications/NkRef/src/NkRef/main.cpp
+
+Résultat :
+897:            nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+
+Dans NkRefFile.h, NkRefSerialize enregistre notamment :
+- view.center.x et view.center.y
+- view.zoom
+- darkTheme
+- showGrid
+- les éléments de la planche : position, échelle, rotation, opacité et miroirs
+- les images sources
+- les traits et leurs points
+
+L'étoile :
+Commande :
+grep -n 'boardDirty = true' Applications/NkRef/src/NkRef/main.cpp
+
+Résultat :
+627:            boardDirty = true;
+669:            boardDirty = true;
+706:                    boardDirty = true;
+739:                    boardDirty = true;
+1173:                                   boardDirty = true;
+1244:                                   boardDirty = true;
+1247:                                   boardDirty = true;
+1272:                                   boardDirty = true;
+1333:                   boardDirty = true;
+1397:                                   boardDirty = true;
+1431:                                   boardDirty = true;
+1435:                                   boardDirty = true;
+1442:                                           boardDirty = true;
+1444:                                           boardDirty = true;
+1446:                                           boardDirty = true;
+1581:                                   boardDirty = true;
+1649:                                           boardDirty = true;
+1651:                                           boardDirty = true;
+1653:                                           boardDirty = true;

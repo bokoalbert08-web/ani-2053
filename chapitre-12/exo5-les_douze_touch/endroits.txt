@@ -1,0 +1,21 @@
+main.cpp:624 ajout ETOILE
+main.cpp:693 déplacement ETOILE
+main.cpp:1214 échelle ETOILE
+main.cpp:1229 rotation ETOILE
+main.cpp:1243 miroir ETOILE
+main.cpp:1441 opacité ETOILE
+main.cpp:698 suppression ETOILE
+main.cpp:731 profondeur ETOILE
+main.cpp:1271 rangement ETOILE
+main.cpp:1195 trait ETOILE
+main.cpp:1434 effacement ETOILE
+main.cpp:945 ouverture SANS_ETOILE
+
+Le treizième :
+main.cpp:1043 zoom
+
+Comment je l'ai trouvé :
+J'ai examiné les arguments transmis à NkRefSerialize dans main.cpp. J'ai constaté que la vue est enregistrée avec le centre et le zoom. J'ai ensuite recherché les endroits où ces valeurs changent. À la ligne 1043, ZoomAtPixel modifie le zoom, mais aucun boardDirty = true ne suit cette modification.
+
+Ce que l'étoile change au branchement :
+Il faut appeler Touch après chaque modification réelle d'une donnée persistée, et pas seulement après les modifications de la planche. Il faut notamment couvrir les changements de zoom, de déplacement de la vue, de grille et de thème. L'étoile indique alors qu'une sauvegarde est nécessaire. Sans ce branchement, elle ne voit pas ces changements de vue et de préférences, même si NkRefSerialize les enregistre dans le fichier.
