@@ -1,0 +1,7 @@
+Le dixième test :
+Vérifier qu'un dt négatif ne fait pas avancer le chronomètre de sauvegarde automatique.
+
+Il passait du premier coup : oui. Le test a réussi sans modification après la configuration correcte de libc++.
+
+La décision :
+Le code et le test sont corrects. Le blocage initial venait de l'édition des liens avec une bibliothèque standard C++ incompatible. Après utilisation de libc++, les dix tests passent avec un code de sortie égal à 0.

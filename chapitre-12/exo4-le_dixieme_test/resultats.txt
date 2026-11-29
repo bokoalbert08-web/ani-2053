@@ -1,0 +1,11 @@
+1 OK aucune sauvegarde sans modification
+2 OK pas de sauvegarde avant l'intervalle
+3 OK sauvegarde declenchee a l'intervalle
+4 OK pas de repetition apres Saved sans changement
+5 OK modification apres longue attente sauvegardee immediatement
+6 OK Saved annule la sauvegarde en attente
+7 OK chemin de sauvegarde different du document
+8 OK chemin de sauvegarde commencant par celui du document
+9 OK chemin de secours pour document sans nom
+10 OK un dt negatif ne fait pas avancer le chronometre
+TOUS LES TESTS PASSENT
