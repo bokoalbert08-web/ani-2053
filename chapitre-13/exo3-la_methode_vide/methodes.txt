@@ -1,0 +1,9 @@
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:12 NkNoopCameraBackend::Shutdown JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:35 NkNoopCameraBackend::SetFrameCallback JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h:397 DistortionEffect::Reset JUSTIFIEE MUETTE
+Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h:400 DistortionEffect::OnSampleRateChanged JUSTIFIEE MUETTE
+Applications/NKCode/src/NKCode/Project/NkLogSink.h:62 NkOutputSink::Flush SUSPECTE MUETTE
+
+La plus suspecte : Flush. Le contrat de NkISink précise que cette méthode doit forcer l'écriture immédiate des données en buffer. Or NkOutputSink accumule les messages dans GlobalLogBuffer(), mais son Flush() est vide. Le tampon est normalement vidé par le panneau OUTPUT à chaque frame ; toutefois, un appel explicite à Flush() ne garantit donc pas à lui seul la transmission immédiate des messages.
+
+Ce que j'ai lu pour trancher : le commentaire de NkNoopCameraBackend.h décrivant le backend headless, l'interface IAudioEffect et les méthodes Reset() et OnSampleRateChanged() de DistortionEffect, l'implémentation de DistortionEffect::Process() dans NkAudioEffects.cpp, le contrat de NkISink dans NkSink.h, ainsi que la gestion du tampon et l'implémentation de NkOutputSink dans NkLogSink.h.

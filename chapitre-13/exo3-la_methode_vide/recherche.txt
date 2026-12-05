@@ -1,0 +1,3 @@
+commit : 9c3fad3
+La commande : git ls-files -z -- '*.h' '*.hpp' '*.cpp' '*.cc' '*.cxx' | xargs -0 perl -0777 -ne 'while (/\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*(?:const\s*)?(?:noexcept\s*)?override\s*\{\s*\}/sg) { $line = 1 + (substr($_, 0, $-[0]) =~ tr/\n/\n/); print "$ARGV:$line $1\n"; }' | wc -l
+Le nombre trouvé : 69
