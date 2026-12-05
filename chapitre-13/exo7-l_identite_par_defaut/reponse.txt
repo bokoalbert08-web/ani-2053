@@ -1,0 +1,7 @@
+L'identité est-elle exacte : non, pas au sens strict. Les écarts mesurés sont très faibles, mais certains points ne sont pas exactement égaux à cause des arrondis des calculs en virgule flottante. L'identité est vérifiée dans les quatre résolutions avec une tolérance inférieure à 0,001 pixel.
+
+Ce que le test autorise : affirmer que la fonction NkView2D::ToProjectionMatrix respecte l'identité dans les quatre résolutions testées (800x600, 1280x720, 1920x1080 et 333x217), selon la formule de projection utilisée, avec un écart maximal inférieur à 0,001 pixel. Le témoin de zoom x2 confirme également que le test détecte une transformation différente de l'identité.
+
+Ce que le test ne prouve pas : il ne prouve pas que l'identité est exacte pour toutes les résolutions, toutes les coordonnées, toutes les rotations ou toutes les configurations possibles. Il ne prouve pas non plus l'absence d'erreurs dans les autres fonctions du moteur ni dans le rendu graphique réel.
+
+Avertissements de compilation : des avertissements ont été signalés dans des fichiers du moteur, notamment NkEndianness.h (paramètres inutilisés), NkPlatform.h (qualificateur const sans effet sur le type de retour) et NkFoundationLog.h (paramètres priority inutilisés). Aucun de ces avertissements n'a empêché la compilation du programme de test.
