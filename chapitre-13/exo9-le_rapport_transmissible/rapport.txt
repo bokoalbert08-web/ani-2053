@@ -1,0 +1,48 @@
+À l'attention de l'auteur du moteur Nkentseu
+
+Objet : Vérification de la priorité des tâches dans NkThreadPool
+
+commit : 9c3fad3
+
+Le symptôme :
+
+La documentation de EnqueuePriority annonce que les tâches de priorité haute
+sont traitées avant les tâches normales ou de priorité basse. Le témoin ne
+confirme pas cette promesse lorsque la tâche basse est soumise en premier.
+
+Le témoin :
+
+J'ai créé un pool avec un seul travailleur. Une première tâche attend sur un
+sémaphore. J'attends qu'elle soit effectivement bloquée avant de soumettre les
+deux tâches à comparer. Je libère ensuite le sémaphore et j'attends la fin du
+pool avec Join.
+
+J'ai effectué deux essais : basse puis haute, et haute puis basse.
+
+Résultats observés :
+
+basse soumise en premier : obtenu basse puis haute, attendu haute puis basse ECHEC
+haute soumise en premier : obtenu haute puis basse, attendu haute puis basse OK
+
+Ce que j'ai éliminé :
+
+L'utilisation d'un seul travailleur évite que les deux tâches comparées
+s'exécutent simultanément. Le sémaphore garantit que les deux tâches sont
+soumises avant que le travailleur puisse les exécuter. Les deux ordres de
+soumission permettent de vérifier que le résultat ne dépend pas d'un seul
+ordre de test.
+
+Ce que je soupçonne :
+
+Dans NkThreadPool.cpp, EnqueuePriority appelle Enqueue avec la tâche, puis
+ignore explicitement le paramètre priority avec (void)priority.
+Le commentaire de l'en-tête indique également que l'implémentation actuelle
+ignore la priorité. Cela explique les résultats observés : les tâches semblent
+être exécutées dans leur ordre de soumission, sans réordonnancement prioritaire.
+
+Ce que je n'ai pas vérifié :
+
+Je n'ai pas vérifié le comportement avec plusieurs travailleurs, la gestion
+d'un grand nombre de tâches, l'équité entre les priorités, ni le comportement
+sur d'autres plateformes. Je n'ai pas non plus testé toutes les valeurs de
+priorité possibles.
