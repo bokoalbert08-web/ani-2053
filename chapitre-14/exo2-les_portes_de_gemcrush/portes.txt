@@ -1,0 +1,22 @@
+commit : 9c3fad3
+Minutes : 9
+
+Le fichier de projet :
+GemCrush.jenga décrit une application graphique C++17 de type WindowedApp. Il déclare les fichiers sources, les dépendances du moteur Nkentseu et plusieurs configurations de plateformes. Aucun fichier asset externe n'est déclaré.
+
+Le main :
+src/main.cpp initialise les systèmes graphiques, l'interface, l'audio et la progression. Il gère les trois écrans du jeu, la boucle principale et contient également une partie de la logique du jeu ainsi qu'un banc de tests intégré.
+
+Les en-têtes :
+Les neuf en-têtes identifiés séparent quatre modules de règles hors de Ui (gemmes, plateau, niveaux et recherche de combinaisons) et cinq modules d'interface dans Ui (art, audio, HUD, écrans et thème). Cette séparation n'est pas complète : NkGemBoard dépend aussi de NKWindow et NKGui.
+
+Les tests :
+Aucun fichier ou dossier de test indépendant n'a été identifié dans le périmètre exploré. En revanche, src/main.cpp contient RunSelfTest(), accessible avec --selftest, qui vérifie huit cas concernant les gestes, la carte, les niveaux et les étoiles.
+
+Le rapport règles/glue : 2778 / 7098
+
+Ce que je sais :
+GemCrush est une application C++17 organisée autour de modules spécialisés. Les règles principales sont réparties dans les en-têtes et leurs implémentations, tandis que main.cpp orchestre le jeu et que Ui regroupe les éléments d'interface. Le programme possède huit tests intégrés.
+
+Ce que j'ignore encore :
+Je n'ai pas étudié le contenu des autres fichiers .cpp. Je ne connais donc pas encore tous les détails des algorithmes internes, ni le comportement complet de chaque module. Je n'ai pas non plus vérifié toutes les plateformes déclarées ni réalisé un test complet du jeu.
