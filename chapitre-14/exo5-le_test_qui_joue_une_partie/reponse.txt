@@ -1,0 +1,10 @@
+commit : 9c3fad3
+
+Ce que le banc vérifie déjà :
+Le banc teste la position de départ, les 9 coups d'ouverture, la prise obligatoire, la rafle maximale, la prise en arrière, le déplacement des pions, la dame volante, la promotion et la défaite lorsqu'un camp n'a plus de coup légal. Il vérifie aussi une partie complète limitée à 400 tours et plusieurs critères de mise en page.
+
+Ce que mon test ajoute :
+Mon test joue toujours le premier coup légal jusqu'à la fin de la partie, avec une limite de 1000 coups. Il vérifie qu'aucun coup n'est refusé, que la partie se termine, que le camp au trait n'a plus de coup légal et que le gagnant est l'autre camp. Il rejoue ensuite une nouvelle partie et compare les deux séquences pour vérifier leur reproductibilité.
+
+Ce qu'il ne protège pas :
+Il ne teste qu'une seule séquence de partie déterministe depuis la position initiale. Il ne vérifie pas toutes les positions possibles, toutes les combinaisons de coups, ni les interactions de l'interface graphique.
