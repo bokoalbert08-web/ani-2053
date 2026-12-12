@@ -1,0 +1,29 @@
+commit : 9c3fad3
+
+Les modules composés :
+NKCanvas, NKGui, NKEvent, NKContainers, NKCore, NKLogger, NKAudio et NKWindow.
+
+La commande :
+grep -Rhn '#include' Applications/NkEchecs/src
+grep -RnE 'NkDansRect|NkGuiRectContains' Applications/NkEchecs/src Kernel/Runtime/NKGui/src
+grep -RhnE '::[A-Za-z_][A-Za-z0-9_]*[[:space:]]*\(' Applications/NkEchecs/src
+
+Ce que j'ai comparé :
+J'ai comparé MesurerW, Texte et TexteDansBoite dans Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp (lignes 26, 29 et 33) avec NkTexteLargeur, NkTexte et NkTexteDansBoite dans Kernel/Runtime/NKCanvas/src/NKCanvas/App/NkCanvasTexte.h (lignes 48, 60 et 82). Les fonctions locales délèguent le travail à NKCanvas : ce sont des relais, pas des réimplémentations.
+
+J'ai comparé NkDansRect dans Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp (ligne 38) avec NkGuiRectContains dans Kernel/Runtime/NKGui/src/NKGui/Core/NkGuiTypes.h (ligne 393). Les deux fonctions utilisent les mêmes limites : gauche et haut incluses, droite et bas exclues.
+
+J'ai aussi comparé la géométrie de NkEchecs avec celle de NkDames :
+- NkEchecsEcran.cpp : NkEchecsGeometrie::CaseSous ligne 42 et Calculer ligne 53.
+- NkDamesEcran.cpp : NkDamesGeometrie::CaseSous ligne 95 et Calculer ligne 106.
+Les deux applications utilisent une logique géométrique presque identique.
+
+Ce que NkEchecs réécrit :
+- NkDansRect (Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp:38) reprend le comportement de NkGuiRectContains (Kernel/Runtime/NKGui/src/NKGui/Core/NkGuiTypes.h:393).
+- NkDansRect existe aussi dans Applications/NkDames/src/Dames/NkDamesEcran.cpp:91.
+- CaseSous et Calculer sont dupliquées entre NkEchecs et NkDames aux lignes indiquées ci-dessus.
+- MesurerW, Texte et TexteDansBoite ne réécrivent pas les fonctions de NKCanvas : elles les appellent.
+
+Mon verdict : TIENT_AVEC_RESERVE
+
+NkEchecs respecte globalement la séparation des responsabilités en confiant la fenêtre, l'interface et le rendu aux modules spécialisés. Cependant, il conserve un test géométrique déjà fourni par NKGui et partage du code géométrique dupliqué avec NkDames.
