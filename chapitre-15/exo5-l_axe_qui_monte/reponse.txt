@@ -1,0 +1,10 @@
+commit : 9c3fad3
+
+La conversion :
+(x, y, z) -> (x, z, -y)
+
+Le symptome :
+Sans conversion, un modèle COLLADA en Z_UP est interprété comme un modèle Y_UP. La hauteur reste sur l'axe Z au lieu de l'axe Y. Le modèle apparaît donc avec une orientation incorrecte, comme s'il était couché ou tourné.
+
+Sans lire le fichier :
+Sur une capture de la scène, observer l'axe vertical du modèle. Si sa hauteur suit l'axe Z au lieu de l'axe Y, la conversion Z_UP vers Y_UP n'a pas été appliquée.
