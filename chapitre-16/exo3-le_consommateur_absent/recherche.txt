@@ -1,0 +1,84 @@
+EXERCICE 3 — LE CONSOMMATEUR ABSENT
+
+Commit du moteur :
+862b89e
+
+1. RECHERCHE DES INCLUSIONS
+
+Commande exacte :
+git grep -n "NkGraphDocument.h"
+
+Résultats hors du dossier Kernel/Runtime/NKGraph/ :
+3 occurrences.
+
+Fichiers concernés :
+
+- Applications/NKEditMeshHarness/src/main.cpp
+  Fichier de code. C'est un harnais de non-régression de NkEditMesh.
+  Il inclut NkGraphDocument.h et NkNodeGraph.h.
+  Il utilise NkEvalPlan et appelle BuildPlan à 9 reprises.
+  C'est un banc d'essai, pas une bibliothèque consommatrice.
+
+- Applications/NkMatGraphCheck/src/main.cpp
+  Fichier de code. C'est un banc console de vérification du graphe de matériaux.
+  Il inclut NkGraphDocument.h.
+  Il utilise NkEvalPlan et appelle BuildPlan à 3 reprises.
+  C'est un banc d'essai, pas une bibliothèque consommatrice.
+
+- Engine/Noge/ROADMAP.md
+  Fichier de documentation.
+  Il contient une mention textuelle de NkGraphDocument.h,
+  mais ce n'est pas une inclusion C++.
+
+Il y a également une mention dans
+Kernel/Runtime/NKGraph/ROADMAP.md, mais ce fichier se trouve
+dans le dossier exclu du décompte.
+
+Bilan :
+- Occurrences hors du dossier : 3
+- Occurrences dans des fichiers de code : 2
+- Fichiers de code qui emploient NkEvalPlan et BuildPlan : 2
+
+2. RECHERCHE DE LA DEFINITION DE BuildPlan
+
+Commande exacte :
+git grep -n -E "BuildPlan|NkGraphDocument::" Kernel/Runtime/NKGraph/
+
+La déclaration de BuildPlan se trouve dans :
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h
+Ligne 122.
+
+Sa définition réelle se trouve dans :
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl
+Ligne 380.
+
+3. RECHERCHE DE TOUS LES APPELS
+
+Commande exacte :
+git grep -n "BuildPlan" -- .
+
+Résultats :
+- NKEditMeshHarness : 9 appels.
+- NkMatGraphCheck : 3 appels.
+- Total : 12 appels réels.
+
+Deux autres occurrences dans NkMatGraphCheck sont des commentaires.
+Une occurrence dans CATALOGUE_NOEUDS.md est une mention documentaire.
+
+Nombre d'appels hors des bancs d'essai :
+0.
+
+4. VERDICT
+
+SANS_CONSOMMATEUR
+
+Justification :
+Les deux seuls fichiers de code extérieurs au cœur du moteur
+qui incluent NkGraphDocument.h et utilisent BuildPlan sont des
+bancs d'essai : NKEditMeshHarness et NkMatGraphCheck.
+
+Ils servent à vérifier le fonctionnement du moteur.
+Ils ne sont pas des bibliothèques ou des consommateurs réels.
+
+Aucun appel à BuildPlan n'a été trouvé dans un consommateur
+extérieur aux bancs d'essai.
