@@ -1,0 +1,25 @@
+Exercice 4 - Le plus petit graphe qui s'execute
+
+Commit du moteur examine : 862b89e
+
+TEST TEMOIN - SANS AllowConversion(reel, texte)
+Connexion execution : ok
+Connexion donnee : type-incompatible
+Construction du plan : ok
+Nombre d'etapes : 3
+x = (aucune valeur affichee)
+y = 5
+
+TEST CORRIGE - AVEC AllowConversion(reel, texte)
+Connexion execution : ok
+Connexion donnee : ok
+Construction du plan : ok
+Nombre d'etapes : 3
+x = 5
+y = 5
+
+CONCLUSION
+Le graphe est construit et son plan est valide dans les deux cas.
+Sans conversion autorisee, la liaison de donnees entre la sortie reel
+et l'entree texte est refusee. L'addition fonctionne, mais sa valeur
+n'arrive pas au noeud afficher.

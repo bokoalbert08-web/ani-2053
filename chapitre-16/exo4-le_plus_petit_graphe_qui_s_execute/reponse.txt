@@ -1,0 +1,20 @@
+Commit : 862b89e
+
+Ou cela s'arrete : EDITION_DE_LIENS
+
+La ligne :
+Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl:578-579
+
+Le temoin :
+Sans conversion, Connect(evenement, apres, afficher, avant) reussit,
+mais Connect(addition, resultat, afficher, texte) renvoie
+TypeMismatch. BuildPlan reussit avec 3 etapes. Le resultat y vaut 5,
+tandis que x ne recoit aucune valeur. Avec AllowConversion(reel, texte),
+les deux connexions reussissent et x = y = 5.
+
+Ce que le projet devra faire :
+Le projet devra declarer explicitement les conversions de types
+autorisees avant de connecter les sockets de donnees. Il devra aussi
+effectuer lui-meme la conversion effective des valeurs pendant
+l'evaluation, car l'autorisation de liaison ne transforme pas
+automatiquement le contenu des valeurs.
