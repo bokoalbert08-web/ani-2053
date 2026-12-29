@@ -1,0 +1,14 @@
+Le lecteur :
+Étudiant en droit, non-programmeur.
+
+Lignes comprises :
+7/10
+
+Lignes relues :
+aucune
+
+Mes recritures :
+Aucune ligne n'a été relue.
+
+Ce que je change dans l'outil :
+J'ajoute une explication simple indiquant que les nombres affichés après x et y doivent être identiques pour confirmer que l'addition fonctionne.

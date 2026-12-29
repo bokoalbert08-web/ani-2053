@@ -1,0 +1,12 @@
+PETIT GRAPHE : outil qui vérifie une addition entre trois blocs
+
+1. Ouvrez Git Bash sur votre ordinateur.
+2. Tapez cd ~/projects/Nkentseu puis appuyez sur Entrée.
+3. Tapez ./petit_graphe puis appuyez sur Entrée.
+4. Lisez le message qui indique si le premier lien fonctionne.
+5. Lisez le message qui indique si le deuxième lien fonctionne.
+6. Regardez le nombre affiché après x.
+7. Regardez le nombre affiché après y.
+8. Comparez les deux nombres pour vérifier qu'ils sont identiques.
+9. Relancez le programme pour refaire la vérification.
+10. Ouvrez resultats.txt dans le dossier de l'exercice 4 pour voir les essais précédents.
